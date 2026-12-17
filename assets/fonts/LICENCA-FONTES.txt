@@ -1,0 +1,3 @@
+Cinzel, Cinzel Decorative, Alegreya e Alegreya Sans (Google Fonts) são distribuídas sob a SIL Open Font License, versão 1.1.
+Texto da licença: https://openfontlicense.org/open-font-license-official-text/
+Os arquivos .woff2 desta pasta são subconjuntos (caracteres latinos) gerados com fontTools a partir dos originais.
