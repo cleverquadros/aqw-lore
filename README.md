@@ -1,6 +1,6 @@
 # Arquivo de Lore de AQW (site para o GitHub Pages)
 
-Site estático, em português, com os e-books de lore de **AdventureQuest Worlds**: leitura online, PDFs, curiosidades, galeria e fontes.
+Site estático, em português, com os e-books de lore de **AdventureQuest Worlds**: uma estante de livros na página inicial, leitura online de cada volume e os PDFs.
 
 Toda a lore vem dos arquivos dos volumes em `/workspace/ebooks/`, que por sua vez vêm da **AQW Wiki (aqwwiki.wikidot.com)** e das **Design Notes do aq.com**. O gerador não escreve lore: ele só converte o `content.md` de cada volume em páginas web.
 
@@ -8,14 +8,11 @@ Toda a lore vem dos arquivos dos volumes em `/workspace/ebooks/`, que por sua ve
 
 | Página | O que é |
 |---|---|
-| `index.html` | Início: a série *Crônicas do Caos* (Vol. 1 Escherion, Vol. 2 Xing & Xang e os próximos Lordes na ordem oficial) e o volume avulso *Nulgath* |
+| `index.html` | Início: a estante. Prateleira *Crônicas do Caos* (Vol. 1 Escherion, Vol. 2 Xing & Xang e as lombadas seladas dos próximos Lordes, na ordem oficial) e prateleira *Volumes avulsos* (Nulgath). Cada livro aparece pela lombada; ao passar o mouse (ou tocar, no celular) ele sai da estante e mostra a capa; clicar abre o livro |
 | `volumes/<volume>/index.html` | O livro inteiro para ler online, com sumário fixo, cores do volume e botões para abrir/baixar o PDF |
-| `curiosidades.html` | Todas as caixas *Nota do Cronista* e as *Lacunas e conflitos* das Notas de Pesquisa, com filtro por volume, tema e busca |
-| `galeria.html` | Todas as imagens dos livros com as legendas originais; clique para ampliar (setas do teclado navegam) |
-| `fontes.html` | A lista de fontes e créditos de cada volume, como consta nos livros |
 | `pdf/` | Os PDFs dos volumes |
 
-Pense no site como uma "estante": cada volume é uma prateleira com o livro (página de leitura), o PDF, as fotos (galeria) e as notas de rodapé (curiosidades).
+Pense no site como uma biblioteca: a página inicial é a estante, e cada livro, quando aberto, vira a página de leitura (com as fontes e créditos no fim, como no PDF). O rodapé de todas as páginas credita a AQW Wiki e as Design Notes do aq.com.
 
 ## Estrutura das pastas
 
@@ -28,7 +25,7 @@ Pense no site como uma "estante": cada volume é uma prateleira com o livro (pá
   README.md                       <- este arquivo (também é copiado para o site)
 
 /workspace/aqw-lore-site/         <- "o prato pronto": é isto que vai para o GitHub
-  index.html  curiosidades.html  galeria.html  fontes.html  .nojekyll
+  index.html  .nojekyll  README.md
   assets/  pdf/  volumes/escherion/  volumes/xing-xang/  volumes/nulgath/
 ```
 
@@ -53,12 +50,12 @@ Para ver no seu computador antes de publicar: `cd /workspace/aqw-lore-site && py
    ```json
    {"slug": "vath", "series": "cronicas-do-caos", "folder": "lords-of-chaos/vol03-vath", "pdf": "lords-of-chaos/vol03-vath.pdf", "pdf_name": "cronicas-do-caos-vol03-vath.pdf"}
    ```
-3. Ainda em `site.json`, apague o Vath da lista `"upcoming"` da série.
-4. Rode `gerar_site.py` e `validar_site.py`. Pronto: o volume aparece no início, ganha página de leitura, entra na galeria, nas curiosidades e nas fontes.
+3. Ainda em `site.json`, apague o Vath da lista `"upcoming"` da série (é ela que desenha as lombadas seladas "Em breve").
+4. Rode `gerar_site.py` e `validar_site.py`. Pronto: o volume entra na estante com a lombada nas cores do seu `volume.json` e ganha a página de leitura.
 
 Para um volume avulso novo, use `"series": "avulsos"`. Uma série nova pode ser criada em `"series"`.
 
-O que o gerador entende no `content.md` (as mesmas diretivas do template do PDF): `@chapter`, `@figure`, `@break`, `:::callout`, `:::dialogue`, `:::guide`, `:::sources` e `:::front` (do qual usa só o texto "Sobre este livro"). As caixas `:::callout` viram cartões em Curiosidades; os itens da seção **"## Lacunas e conflitos encontrados"** do Apêndice B também. As figuras e as imagens de abertura de capítulo vão para a Galeria com a legenda do livro.
+O que o gerador entende no `content.md` (as mesmas diretivas do template do PDF): `@chapter`, `@figure`, `@break`, `:::callout`, `:::dialogue`, `:::guide`, `:::sources` e `:::front` (do qual usa só o texto "Sobre este livro"). As ilustrações abrem ampliadas ao clicar.
 
 ## Publicar no GitHub Pages
 
@@ -80,7 +77,7 @@ Depois ative o Pages como no passo 3 acima. Para atualizar: gere de novo, `git a
 
 ## Tamanho
 
-Cerca de 17 MB no total; o maior arquivo é um PDF de ~3,5 MB. Bem abaixo dos limites do GitHub (100 MB por arquivo) e do GitHub Pages (1 GB por site).
+Cerca de 14,5 MB no total; o maior arquivo é um PDF de ~3,5 MB. Bem abaixo dos limites do GitHub (100 MB por arquivo) e do GitHub Pages (1 GB por site).
 
 ## Direitos
 
